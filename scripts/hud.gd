@@ -1,0 +1,32 @@
+extends CanvasLayer
+
+@onready var hunger_bar: ProgressBar = $VBoxContainer/HungerBar
+@onready var thirst_bar: ProgressBar = $VBoxContainer/ThirstBar
+@onready var game_over_screen: Control = $GameOverScreen
+@onready var death_label: Label = $GameOverScreen/Box/DeathLabel
+@onready var retry_button: Button = $GameOverScreen/Box/RetryButton
+
+func _ready():
+	var player = get_tree().get_first_node_in_group("player")
+	var stats = player.get_node("SurvivalStats")
+	stats.stats_changed.connect(_on_stats_changed.bind(stats))
+	stats.died.connect(_on_died)
+	retry_button.pressed.connect(_on_retry_pressed)
+	_on_stats_changed(stats)
+
+func _on_stats_changed(stats):
+	hunger_bar.value = stats.hunger
+	thirst_bar.value = stats.thirst
+
+func _on_died(reason):
+	var messages = {
+		"starvation": "You starved to death.",
+		"dehydration": "You died of thirst."
+	}
+	death_label.text = messages.get(reason, "You died.")
+	game_over_screen.visible = true
+	get_tree().paused = true
+
+func _on_retry_pressed():
+	get_tree().paused = false
+	get_tree().reload_current_scene()

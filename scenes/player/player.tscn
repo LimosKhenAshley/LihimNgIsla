@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bu3t1lg5r16ho"]
+
+[ext_resource type="Script" uid="uid://crbuej67g1p1d" path="res://scripts/player.gd" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://lxy5ar64yt18" path="res://scripts/survival_stats.gd" id="2_dovo2"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gmlin"]
+load_path = "res://.godot/imported/player.png-be2216fcaabb5c62aa2466cd9a5726a8.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gmlin"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d7f6"]
+radius = 30.0
+
+[node name="Player" type="CharacterBody2D" unique_id=822283747 groups=["player"]]
+script = ExtResource("1_dovo2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23046635]
+scale = Vector2(0.1, 0.1)
+texture = SubResource("CompressedTexture2D_gmlin")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=853711996]
+position_smoothing_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=924178130]
+position = Vector2(0, 50)
+shape = SubResource("CircleShape2D_gmlin")
+
+[node name="SurvivalStats" type="Node" parent="." unique_id=695540158]
+script = ExtResource("2_dovo2")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=760008486]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1842880017]
+position = Vector2(0, 50)
+shape = SubResource("CircleShape2D_1d7f6")
