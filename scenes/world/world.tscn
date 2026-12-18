@@ -37,6 +37,21 @@ kind = 1
 amount = 30.0
 uses = -1
 
+[node name="WoodPile" parent="." unique_id=2080892899 instance=ExtResource("2_6m72w")]
+modulate = Color(0.3, 0.13348687, 0, 1)
+position = Vector2(0, -80)
+kind = 2
+amount = 1.0
+uses = 5
+
+[node name="StoneDeposit" parent="." unique_id=54076348 instance=ExtResource("2_6m72w")]
+modulate = Color(0.6784314, 0.64705884, 0.5294118, 1)
+position = Vector2(60, -80)
+kind = 2
+amount = 1.0
+uses = 5
+item_id = "stone"
+
 [node name="Player" parent="." unique_id=822283747 instance=ExtResource("1_dphjl")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=2144062301]
@@ -66,6 +81,10 @@ text = "Thirst"
 custom_minimum_size = Vector2(100, 10)
 layout_mode = 2
 show_percentage = false
+
+[node name="InventoryLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1991735109]
+layout_mode = 2
+text = "Inventory:"
 
 [node name="GameOverScreen" type="Control" parent="HUD" unique_id=294910185]
 visible = false
