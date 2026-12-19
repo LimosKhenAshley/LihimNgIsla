@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d3uxrgpoevkxm"]
+
+[ext_resource type="Script" uid="uid://4lx1hbc63rbh" path="res://scripts/aswang.gd" id="1_s8hwr"]
+[ext_resource type="Texture2D" uid="uid://cbyamdgr52p5l" path="res://icon.svg" id="2_4aal1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v5dby"]
+radius = 8.0
+
+[node name="Aswang" type="CharacterBody2D" unique_id=2026185222]
+script = ExtResource("1_s8hwr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1054271217]
+modulate = Color(0.534375, 0, 0.031654518, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_4aal1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121272526]
+position = Vector2(0, 15)
+shape = SubResource("CircleShape2D_v5dby")

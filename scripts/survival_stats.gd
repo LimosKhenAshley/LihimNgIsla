@@ -9,6 +9,7 @@ signal died(reason: String)
 
 var hunger := 100.0
 var thirst := 100.0
+var health := 100.0
 var is_dead := false
 
 func _process(delta):
@@ -29,6 +30,14 @@ func eat(amount):
 func drink(amount):
 	thirst = minf(thirst + amount, max_value)
 	stats_changed.emit()
+
+func take_damage(amount, reason := "aswang"):
+	if is_dead:
+		return
+	health = maxf(health - amount, 0.0)
+	stats_changed.emit()
+	if health <= 0.0:
+		_die(reason)
 
 func _die(reason):
 	is_dead = true

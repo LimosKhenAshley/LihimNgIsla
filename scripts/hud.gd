@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var clock_label: Label = $VBoxContainer/ClockLabel
 @onready var hunger_bar: ProgressBar = $VBoxContainer/HungerBar
 @onready var thirst_bar: ProgressBar = $VBoxContainer/ThirstBar
+@onready var health_bar: ProgressBar = $VBoxContainer/HealthBar
 @onready var inventory_label: Label = $VBoxContainer/InventoryLabel
 @onready var message_label: Label = $VBoxContainer/MessageLabel
 @onready var game_over_screen: Control = $GameOverScreen
@@ -29,6 +30,7 @@ func _ready():
 func _on_stats_changed(stats):
 	hunger_bar.value = stats.hunger
 	thirst_bar.value = stats.thirst
+	health_bar.value = stats.health
 
 func _on_time_changed(day: int, hour: float):
 	var h := int(hour)
@@ -58,7 +60,8 @@ func _show_message(text: String):
 func _on_died(reason):
 	var messages = {
 		"starvation": "You starved to death.",
-		"dehydration": "You died of thirst."
+		"dehydration": "You died of thirst.",
+		"aswang": "The Aswang got you."
 	}
 	death_label.text = messages.get(reason, "You died.")
 	game_over_screen.visible = true
