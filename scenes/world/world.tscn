@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c8chtiagbl8de" path="res://assets/placeholder_tileset.png" id="1_sl2e5"]
 [ext_resource type="PackedScene" uid="uid://66oma6rm6unt" path="res://scenes/world/gatherable.tscn" id="2_6m72w"]
 [ext_resource type="Script" uid="uid://ci3fjxqtfmvw2" path="res://scripts/hud.gd" id="3_1fp7r"]
+[ext_resource type="Script" uid="uid://cjtjcqler220l" path="res://scripts/day_night_cycle.gd" id="5_v5dby"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lvxji"]
 texture = ExtResource("1_sl2e5")
@@ -64,6 +65,9 @@ offset_top = 8.0
 offset_right = 108.0
 offset_bottom = 86.0
 
+[node name="ClockLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1428782089]
+layout_mode = 2
+
 [node name="Label" type="Label" parent="HUD/VBoxContainer" unique_id=1195327254]
 layout_mode = 2
 text = "Hunger"
@@ -85,6 +89,9 @@ show_percentage = false
 [node name="InventoryLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1991735109]
 layout_mode = 2
 text = "Inventory:"
+
+[node name="MessageLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1052965098]
+layout_mode = 2
 
 [node name="GameOverScreen" type="Control" parent="HUD" unique_id=294910185]
 visible = false
@@ -123,12 +130,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Try Again"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HUD" unique_id=888284217]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="MessageLabel" type="Label" parent="HUD/VBoxContainer2" unique_id=1052965098]
-layout_mode = 2
-
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1871492524]
+[node name="DayNightCycle" type="CanvasModulate" parent="." unique_id=1871492524 groups=["day_night"]]
 color = Color(0.15686275, 0.1764706, 0.3137255, 1)
+script = ExtResource("5_v5dby")
+day_length_seconds = 300.0
