@@ -12,6 +12,17 @@ radius = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_1d7f6"]
 radius = 30.0
 
+[sub_resource type="Gradient" id="Gradient_dovo2"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6m72w"]
+gradient = SubResource("Gradient_dovo2")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="Player" type="CharacterBody2D" unique_id=822283747 groups=["player"]]
 script = ExtResource("1_dovo2")
 
@@ -34,3 +45,9 @@ script = ExtResource("2_dovo2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1842880017]
 position = Vector2(0, 50)
 shape = SubResource("CircleShape2D_1d7f6")
+
+[node name="TorchLight" type="PointLight2D" parent="." unique_id=804923265]
+enabled = false
+energy = 1.2
+texture = SubResource("GradientTexture2D_6m72w")
+texture_scale = 1.5
