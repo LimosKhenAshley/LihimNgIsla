@@ -122,3 +122,13 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Try Again"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HUD" unique_id=888284217]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MessageLabel" type="Label" parent="HUD/VBoxContainer2" unique_id=1052965098]
+layout_mode = 2
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1871492524]
+color = Color(0.15686275, 0.1764706, 0.3137255, 1)

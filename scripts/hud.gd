@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var hunger_bar: ProgressBar = $VBoxContainer/HungerBar
 @onready var thirst_bar: ProgressBar = $VBoxContainer/ThirstBar
 @onready var inventory_label: Label = $VBoxContainer/InventoryLabel
+@onready var message_label: Label = $VBoxContainer2/MessageLabel
 @onready var game_over_screen: Control = $GameOverScreen
 @onready var death_label: Label = $GameOverScreen/Box/DeathLabel
 @onready var retry_button: Button = $GameOverScreen/Box/RetryButton
@@ -14,6 +15,7 @@ func _ready():
 	stats.died.connect(_on_died)
 	retry_button.pressed.connect(_on_retry_pressed)
 	Inventory.inventory_changed.connect(_refresh_inventory)
+	Crafting.craft_result.connect(_show_message)
 	_on_stats_changed(stats)
 	_refresh_inventory()
 
@@ -28,6 +30,12 @@ func _refresh_inventory():
 	for item_id in Inventory.items:
 		text += "\n%s x%d" % [item_id.capitalize(), Inventory.items[item_id]]
 	inventory_label.text = text
+
+func _show_message(text: String):
+	message_label.text = text
+	await get_tree().create_timer(2.5).timeout
+	if message_label.text == text:
+		message_label.text = ""
 
 func _on_died(reason):
 	var messages = {
