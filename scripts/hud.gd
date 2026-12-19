@@ -1,9 +1,10 @@
 extends CanvasLayer
 
+@onready var clock_label: Label = $VBoxContainer/ClockLabel
 @onready var hunger_bar: ProgressBar = $VBoxContainer/HungerBar
 @onready var thirst_bar: ProgressBar = $VBoxContainer/ThirstBar
 @onready var inventory_label: Label = $VBoxContainer/InventoryLabel
-@onready var message_label: Label = $VBoxContainer2/MessageLabel
+@onready var message_label: Label = $VBoxContainer/MessageLabel
 @onready var game_over_screen: Control = $GameOverScreen
 @onready var death_label: Label = $GameOverScreen/Box/DeathLabel
 @onready var retry_button: Button = $GameOverScreen/Box/RetryButton
@@ -16,12 +17,29 @@ func _ready():
 	retry_button.pressed.connect(_on_retry_pressed)
 	Inventory.inventory_changed.connect(_refresh_inventory)
 	Crafting.craft_result.connect(_show_message)
+
+	var cycle = get_tree().get_first_node_in_group("day_night")
+	cycle.time_changed.connect(_on_time_changed)
+	cycle.night_started.connect(_on_night_started)
+	cycle.day_started.connect(_on_day_started)
+
 	_on_stats_changed(stats)
 	_refresh_inventory()
 
 func _on_stats_changed(stats):
 	hunger_bar.value = stats.hunger
 	thirst_bar.value = stats.thirst
+
+func _on_time_changed(day: int, hour: float):
+	var h := int(hour)
+	var m := int((hour - h) * 60.0)
+	clock_label.text = "Day %d   %02d:%02d" % [day, h, m]
+
+func _on_night_started():
+	_show_message("Night falls... find light and stay safe.")
+
+func _on_day_started():
+	_show_message("Dawn breaks. You survived the night.")
 
 func _refresh_inventory():
 	var text := "Inventory:"
@@ -33,7 +51,7 @@ func _refresh_inventory():
 
 func _show_message(text: String):
 	message_label.text = text
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(3.0).timeout
 	if message_label.text == text:
 		message_label.text = ""
 
