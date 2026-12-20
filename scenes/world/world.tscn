@@ -46,9 +46,24 @@ kind = 2
 amount = 1.0
 uses = 5
 
+[node name="WoodPile2" parent="." unique_id=66699672 instance=ExtResource("2_6m72w")]
+modulate = Color(0.3, 0.13348687, 0, 1)
+position = Vector2(-74, -60)
+kind = 2
+amount = 1.0
+uses = 5
+
 [node name="StoneDeposit" parent="." unique_id=54076348 instance=ExtResource("2_6m72w")]
 modulate = Color(0.6784314, 0.64705884, 0.5294118, 1)
 position = Vector2(60, -80)
+kind = 2
+amount = 1.0
+uses = 5
+item_id = "stone"
+
+[node name="StoneDeposit2" parent="." unique_id=1906866303 instance=ExtResource("2_6m72w")]
+modulate = Color(0.6784314, 0.64705884, 0.5294118, 1)
+position = Vector2(115, -57)
 kind = 2
 amount = 1.0
 uses = 5
@@ -147,4 +162,4 @@ text = "Try Again"
 [node name="DayNightCycle" type="CanvasModulate" parent="." unique_id=1871492524 groups=["day_night"]]
 color = Color(0.15686275, 0.1764706, 0.3137255, 1)
 script = ExtResource("5_v5dby")
-day_length_seconds = 60.0
+day_length_seconds = 300.0

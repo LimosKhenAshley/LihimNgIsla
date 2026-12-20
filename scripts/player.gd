@@ -1,11 +1,14 @@
 extends CharacterBody2D
 
+const SHELTER_SCENE := preload("res://scenes/world/shelter.tscn")
+
 @export var speed := 80.0
 
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var torch_light: PointLight2D = $TorchLight
 
 var torch_on := false
+var safe_zones := 0
 
 func _physics_process(_delta):
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -17,8 +20,34 @@ func _unhandled_input(event):
 		_try_interact()
 	elif event.is_action_pressed("craft"):
 		Crafting.craft("torch")
+	elif event.is_action_pressed("craft_shelter"):
+		Crafting.craft("shelter")
+	elif event.is_action_pressed("place_shelter"):
+		_place_shelter()
 	elif event.is_action_pressed("toggle_torch"):
 		_toggle_torch()
+
+func is_safe() -> bool:
+	return safe_zones > 0
+
+func enter_safe_zone():
+	safe_zones += 1
+	if safe_zones == 1:
+		Crafting.craft_result.emit("You are safe inside the shelter.")
+
+func exit_safe_zone():
+	safe_zones = maxi(safe_zones - 1, 0)
+	if safe_zones == 0:
+		Crafting.craft_result.emit("You left the shelter.")
+
+func _place_shelter():
+	if not Inventory.remove_item("shelter"):
+		Crafting.craft_result.emit("You have no shelter. Press V to craft one.")
+		return
+	var shelter := SHELTER_SCENE.instantiate()
+	get_parent().add_child(shelter)
+	get_parent().move_child(shelter, get_index())  # draw behind the player
+	shelter.global_position = global_position
 
 func _toggle_torch():
 	if torch_on:
