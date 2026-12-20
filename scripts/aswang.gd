@@ -45,9 +45,12 @@ func _physics_process(delta):
 	var to_player: Vector2 = player.global_position - global_position
 	var distance := to_player.length()
 	var torch_lit: bool = player.torch_on
+	var player_safe: bool = player.is_safe()
 
 	# Decide what to do
-	if torch_lit and distance < light_repel_range:
+	if player_safe:
+		state = State.WANDER
+	elif torch_lit and distance < light_repel_range:
 		state = State.FLEE
 	elif distance < detect_range:
 		state = State.CHASE
@@ -78,7 +81,7 @@ func _physics_process(delta):
 	velocity = Vector2(direction.x, direction.y * 0.5) * speed
 	move_and_slide()
 
-	# Attack
-	if state == State.CHASE and distance < attack_range and attack_timer <= 0.0:
+	# Attack (never while the player is safe)
+	if state == State.CHASE and not player_safe and distance < attack_range and attack_timer <= 0.0:
 		attack_timer = attack_cooldown
 		player.get_node("SurvivalStats").take_damage(attack_damage)

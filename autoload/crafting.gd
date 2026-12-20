@@ -6,6 +6,10 @@ const RECIPES := {
 	"torch": {
 		"name": "Torch",
 		"cost": {"wood": 3, "stone": 1}
+	},
+	"shelter": {
+		"name": "Shelter",
+		"cost": {"wood": 4, "stone": 2}
 	}
 }
 

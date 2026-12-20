@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c15yjy1irsnbt"]
+
+[ext_resource type="Script" uid="uid://5ofwoc02eaxf" path="res://scripts/shelter.gd" id="1_tq00t"]
+[ext_resource type="Texture2D" uid="uid://cbyamdgr52p5l" path="res://icon.svg" id="2_lirj0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t5ptc"]
+radius = 80.0
+
+[node name="Shelter" type="Node2D" unique_id=1167398757]
+script = ExtResource("1_tq00t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1808777105]
+modulate = Color(1, 0.4765396, 0.13250989, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_lirj0")
+
+[node name="SafeZone" type="Area2D" parent="." unique_id=82185689]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZone" unique_id=82766868]
+shape = SubResource("CircleShape2D_t5ptc")
