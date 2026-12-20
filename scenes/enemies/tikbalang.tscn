@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvy8j7kuxxgtd"]
+
+[ext_resource type="Script" uid="uid://dx5bfdmtqfpij" path="res://scripts/tikbalang.gd" id="1_q6dxo"]
+[ext_resource type="Texture2D" uid="uid://cbyamdgr52p5l" path="res://icon.svg" id="2_36ns7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t5ptc"]
+radius = 8.0
+
+[node name="Tikbalang" type="CharacterBody2D" unique_id=1938946783]
+script = ExtResource("1_q6dxo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=561726876]
+modulate = Color(0.7104224, 0.27734756, 1, 1)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_36ns7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=338177956]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_t5ptc")

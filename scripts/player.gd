@@ -3,15 +3,38 @@ extends CharacterBody2D
 const SHELTER_SCENE := preload("res://scenes/world/shelter.tscn")
 
 @export var speed := 80.0
+@export var disorient_rate := 1.0       # radians per second the controls rotate
+@export var clothes_duration := 45.0    # seconds the "inside out" protection lasts
 
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var torch_light: PointLight2D = $TorchLight
 
 var torch_on := false
 var safe_zones := 0
+var disorient_sources := {}   # which Tikbalang are affecting the player
+var control_angle := 0.0
+var clothes_timer := 0.0
+var was_disoriented := false
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	clothes_timer = maxf(clothes_timer - delta, 0.0)
+	if clothes_timer > 0.0 and clothes_timer - delta < 0.0:
+		pass
+
+	var now_disoriented := _is_disoriented()
+	if now_disoriented and not was_disoriented:
+		Crafting.craft_result.emit("Everything feels wrong... press T to turn your clothes inside out!")
+	elif was_disoriented and not now_disoriented:
+		Crafting.craft_result.emit("Your head clears.")
+	was_disoriented = now_disoriented
+
+	if now_disoriented:
+		control_angle += disorient_rate * delta
+	else:
+		control_angle = move_toward(control_angle, 0.0, delta * 3.0)
+
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	input = input.rotated(control_angle)
 	velocity = Vector2(input.x, input.y * 0.5) * speed
 	move_and_slide()
 
@@ -26,6 +49,28 @@ func _unhandled_input(event):
 		_place_shelter()
 	elif event.is_action_pressed("toggle_torch"):
 		_toggle_torch()
+	elif event.is_action_pressed("turn_clothes"):
+		_turn_clothes()
+
+# --- Disorientation (Tikbalang) ---
+
+func set_disoriented(source_id: int, value: bool):
+	if value:
+		disorient_sources[source_id] = true
+	else:
+		disorient_sources.erase(source_id)
+
+func _is_disoriented() -> bool:
+	return not disorient_sources.is_empty() and clothes_timer <= 0.0 and not is_safe()
+
+func _turn_clothes():
+	if clothes_timer > 0.0:
+		Crafting.craft_result.emit("Your clothes are already inside out.")
+		return
+	clothes_timer = clothes_duration
+	Crafting.craft_result.emit("You turn your clothes inside out. The Tikbalang's trick fails.")
+
+# --- Shelter ---
 
 func is_safe() -> bool:
 	return safe_zones > 0
@@ -46,8 +91,10 @@ func _place_shelter():
 		return
 	var shelter := SHELTER_SCENE.instantiate()
 	get_parent().add_child(shelter)
-	get_parent().move_child(shelter, get_index())  # draw behind the player
+	get_parent().move_child(shelter, get_index())
 	shelter.global_position = global_position
+
+# --- Torch and interaction ---
 
 func _toggle_torch():
 	if torch_on:
