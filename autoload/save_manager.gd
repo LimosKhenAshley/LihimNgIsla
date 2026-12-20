@@ -1,0 +1,118 @@
+extends Node
+
+const SAVE_PATH := "user://savegame.json"
+const SHELTER_SCENE := preload("res://scenes/world/shelter.tscn")
+
+func _unhandled_input(event):
+	if event.is_action_pressed("save_game"):
+		save_game()
+	elif event.is_action_pressed("load_game"):
+		load_game()
+
+func _say(text: String):
+	Crafting.craft_result.emit(text)
+
+func save_game():
+	var tree := get_tree()
+	var player = tree.get_first_node_in_group("player")
+	var cycle = tree.get_first_node_in_group("day_night")
+	var stats = player.get_node("SurvivalStats")
+	if stats.is_dead:
+		return
+
+	var shelters := []
+	for s in tree.get_nodes_in_group("shelter"):
+		shelters.append([s.global_position.x, s.global_position.y])
+
+	var gatherables := {}
+	for g in tree.get_nodes_in_group("gatherable"):
+		gatherables[str(g.name)] = g.uses
+
+	var data := {
+		"player_pos": [player.global_position.x, player.global_position.y],
+		"hunger": stats.hunger,
+		"thirst": stats.thirst,
+		"health": stats.health,
+		"torch_on": player.torch_on,
+		"items": Inventory.items,
+		"day": cycle.day,
+		"hour": cycle.hour,
+		"shelters": shelters,
+		"gatherables": gatherables
+	}
+
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		_say("Could not save the game.")
+		return
+	file.store_string(JSON.stringify(data))
+	file.close()
+	_say("Game saved.")
+
+func load_game():
+	if not FileAccess.file_exists(SAVE_PATH):
+		_say("No saved game found.")
+		return
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var data = JSON.parse_string(file.get_as_text())
+	file.close()
+	if typeof(data) != TYPE_DICTIONARY:
+		_say("The save file is damaged.")
+		return
+
+	var tree := get_tree()
+	var player = tree.get_first_node_in_group("player")
+	var cycle = tree.get_first_node_in_group("day_night")
+	var stats = player.get_node("SurvivalStats")
+
+	# Player and stats
+	player.global_position = Vector2(data["player_pos"][0], data["player_pos"][1])
+	stats.hunger = data["hunger"]
+	stats.thirst = data["thirst"]
+	stats.health = data["health"]
+	stats.stats_changed.emit()
+	player.torch_on = data["torch_on"]
+	player.torch_light.enabled = player.torch_on
+
+	# Inventory (JSON turns whole numbers into floats, so convert back)
+	Inventory.clear()
+	for item_id in data["items"]:
+		Inventory.add_item(item_id, int(data["items"][item_id]))
+
+	# Gatherables
+	for g in tree.get_nodes_in_group("gatherable"):
+		var key := str(g.name)
+		if data["gatherables"].has(key):
+			g.set_uses(int(data["gatherables"][key]))
+
+	# Shelters: remove the current ones, then place the saved ones
+	for s in tree.get_nodes_in_group("shelter"):
+		s.queue_free()
+	var world = player.get_parent()
+	for pos in data["shelters"]:
+		var shelter := SHELTER_SCENE.instantiate()
+		world.add_child(shelter)
+		world.move_child(shelter, player.get_index())
+		shelter.global_position = Vector2(pos[0], pos[1])
+
+	# Time of day
+	cycle.day = int(data["day"])
+	cycle.hour = float(data["hour"])
+	var night_now: bool = cycle._check_night()
+	if night_now != cycle.is_night:
+		cycle.is_night = night_now
+		if night_now:
+			cycle.night_started.emit()
+		else:
+			cycle.day_started.emit()
+
+	_say("Game loaded.")
+
+	# Work out whether the player is standing inside a shelter
+	await tree.physics_frame
+	await tree.physics_frame
+	var count := 0
+	for s in tree.get_nodes_in_group("shelter"):
+		if not s.is_queued_for_deletion() and s.safe_zone.overlaps_body(player):
+			count += 1
+	player.safe_zones = count
