@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://66oma6rm6unt" path="res://scenes/world/gatherable.tscn" id="2_6m72w"]
 [ext_resource type="Script" uid="uid://ci3fjxqtfmvw2" path="res://scripts/hud.gd" id="3_1fp7r"]
 [ext_resource type="PackedScene" uid="uid://d3uxrgpoevkxm" path="res://scenes/enemies/aswang.tscn" id="3_t5ptc"]
+[ext_resource type="PackedScene" uid="uid://dvy8j7kuxxgtd" path="res://scenes/enemies/tikbalang.tscn" id="4_bq33v"]
 [ext_resource type="Script" uid="uid://cjtjcqler220l" path="res://scripts/day_night_cycle.gd" id="5_v5dby"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lvxji"]
@@ -71,6 +72,9 @@ item_id = "stone"
 
 [node name="Aswang" parent="." unique_id=2026185222 instance=ExtResource("3_t5ptc")]
 position = Vector2(386, 29)
+
+[node name="Tikbalang" parent="." unique_id=1938946783 instance=ExtResource("4_bq33v")]
+position = Vector2(205, 190)
 
 [node name="Player" parent="." unique_id=822283747 instance=ExtResource("1_dphjl")]
 
@@ -162,4 +166,4 @@ text = "Try Again"
 [node name="DayNightCycle" type="CanvasModulate" parent="." unique_id=1871492524 groups=["day_night"]]
 color = Color(0.15686275, 0.1764706, 0.3137255, 1)
 script = ExtResource("5_v5dby")
-day_length_seconds = 300.0
+day_length_seconds = 60.0
