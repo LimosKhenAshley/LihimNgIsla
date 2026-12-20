@@ -123,9 +123,6 @@ show_percentage = false
 layout_mode = 2
 text = "Inventory:"
 
-[node name="MessageLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1052965098]
-layout_mode = 2
-
 [node name="GameOverScreen" type="Control" parent="HUD" unique_id=294910185]
 visible = false
 layout_mode = 3
@@ -162,6 +159,20 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Try Again"
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1052965098]
+custom_minimum_size = Vector2(0, 40)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="DayNightCycle" type="CanvasModulate" parent="." unique_id=1871492524 groups=["day_night"]]
 color = Color(0.15686275, 0.1764706, 0.3137255, 1)
