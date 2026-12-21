@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ci3fjxqtfmvw2" path="res://scripts/hud.gd" id="3_1fp7r"]
 [ext_resource type="PackedScene" uid="uid://d3uxrgpoevkxm" path="res://scenes/enemies/aswang.tscn" id="3_t5ptc"]
 [ext_resource type="PackedScene" uid="uid://dvy8j7kuxxgtd" path="res://scenes/enemies/tikbalang.tscn" id="4_bq33v"]
+[ext_resource type="PackedScene" uid="uid://12y0tc21t1e3" path="res://scenes/world/clue.tscn" id="5_j2gmx"]
 [ext_resource type="Script" uid="uid://cjtjcqler220l" path="res://scripts/day_night_cycle.gd" id="5_v5dby"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lvxji"]
@@ -75,6 +76,17 @@ position = Vector2(386, 29)
 
 [node name="Tikbalang" parent="." unique_id=1938946783 instance=ExtResource("4_bq33v")]
 position = Vector2(205, 190)
+
+[node name="TornPage" parent="." unique_id=899216232 instance=ExtResource("5_j2gmx")]
+position = Vector2(-159, 83)
+
+[node name="TikbalangCarving" parent="." unique_id=842041147 instance=ExtResource("5_j2gmx")]
+position = Vector2(-42, 160)
+entry_id = "tikbalang_hint"
+
+[node name="OldPage" parent="." unique_id=1319282333 instance=ExtResource("5_j2gmx")]
+position = Vector2(210, 20)
+entry_id = "old_charm"
 
 [node name="Player" parent="." unique_id=822283747 instance=ExtResource("1_dphjl")]
 
@@ -174,7 +186,49 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
+[node name="JournalPanel" type="Control" parent="HUD" unique_id=1470404055]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="HUD/JournalPanel" unique_id=605385269]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8627451)
+
+[node name="Page" type="MarginContainer" parent="HUD/JournalPanel" unique_id=1373688757]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/JournalPanel/Page" unique_id=1394271520]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/JournalPanel/Page/VBoxContainer" unique_id=1949695407]
+layout_mode = 2
+text = "Journal   (press J to close)"
+
+[node name="EntriesText" type="RichTextLabel" parent="HUD/JournalPanel/Page/VBoxContainer" unique_id=1330093109]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
 [node name="DayNightCycle" type="CanvasModulate" parent="." unique_id=1871492524 groups=["day_night"]]
 color = Color(0.15686275, 0.1764706, 0.3137255, 1)
 script = ExtResource("5_v5dby")
-day_length_seconds = 60.0
+day_length_seconds = 300.0
