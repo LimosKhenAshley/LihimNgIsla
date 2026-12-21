@@ -9,6 +9,8 @@ extends CanvasLayer
 @onready var game_over_screen: Control = $GameOverScreen
 @onready var death_label: Label = $GameOverScreen/Box/DeathLabel
 @onready var retry_button: Button = $GameOverScreen/Box/RetryButton
+@onready var journal_panel: Control = $JournalPanel
+@onready var entries_text: RichTextLabel = $JournalPanel/Page/VBoxContainer/EntriesText
 
 func _ready():
 	var player = get_tree().get_first_node_in_group("player")
@@ -18,6 +20,7 @@ func _ready():
 	retry_button.pressed.connect(_on_retry_pressed)
 	Inventory.inventory_changed.connect(_refresh_inventory)
 	Crafting.craft_result.connect(_show_message)
+	Journal.journal_changed.connect(_refresh_journal)
 
 	var cycle = get_tree().get_first_node_in_group("day_night")
 	cycle.time_changed.connect(_on_time_changed)
@@ -26,6 +29,14 @@ func _ready():
 
 	_on_stats_changed(stats)
 	_refresh_inventory()
+	_refresh_journal()
+
+func _unhandled_input(event):
+	if event.is_action_pressed("open_journal"):
+		if game_over_screen.visible:
+			return
+		journal_panel.visible = not journal_panel.visible
+		get_tree().paused = journal_panel.visible
 
 func _on_stats_changed(stats):
 	hunger_bar.value = stats.hunger
@@ -51,6 +62,13 @@ func _refresh_inventory():
 		text += "\n%s x%d" % [item_id.capitalize(), Inventory.items[item_id]]
 	inventory_label.text = text
 
+func _refresh_journal():
+	var text := ""
+	for entry_id in Journal.unlocked:
+		var entry = Journal.ENTRIES[entry_id]
+		text += "[b]%s[/b]\n%s\n\n" % [entry["title"], entry["text"]]
+	entries_text.text = text
+
 func _show_message(text: String):
 	message_label.text = text
 	await get_tree().create_timer(3.0).timeout
@@ -63,11 +81,13 @@ func _on_died(reason):
 		"dehydration": "You died of thirst.",
 		"aswang": "The Aswang got you."
 	}
+	journal_panel.visible = false
 	death_label.text = messages.get(reason, "You died.")
 	game_over_screen.visible = true
 	get_tree().paused = true
 
 func _on_retry_pressed():
 	Inventory.clear()
+	Journal.reset()
 	get_tree().paused = false
 	get_tree().reload_current_scene()

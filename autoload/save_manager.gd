@@ -35,6 +35,7 @@ func save_game():
 		"health": stats.health,
 		"torch_on": player.torch_on,
 		"items": Inventory.items,
+		"journal": Journal.unlocked,
 		"day": cycle.day,
 		"hour": cycle.hour,
 		"shelters": shelters,
@@ -78,6 +79,9 @@ func load_game():
 	Inventory.clear()
 	for item_id in data["items"]:
 		Inventory.add_item(item_id, int(data["items"][item_id]))
+
+	# Journal
+	Journal.set_unlocked(data.get("journal", ["arrival"]))
 
 	# Gatherables
 	for g in tree.get_nodes_in_group("gatherable"):
