@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://du56i4tv0h06w"]
+
+[ext_resource type="Script" uid="uid://mk835xm3x0bt" path="res://scripts/tiyanak.gd" id="1_qm487"]
+[ext_resource type="Texture2D" uid="uid://cbyamdgr52p5l" path="res://icon.svg" id="2_ykuda"]
+[ext_resource type="Script" uid="uid://dch3kpq5imqrq" path="res://scripts/lure.gd" id="3_d6u76"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j2gmx"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1yooq"]
+radius = 30.0
+
+[node name="Tiyanak" type="CharacterBody2D" unique_id=757618948]
+script = ExtResource("1_qm487")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1452237356]
+modulate = Color(1, 0, 0.83951664, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_ykuda")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1990499616]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_j2gmx")
+
+[node name="Lure" type="Area2D" parent="." unique_id=312994912]
+script = ExtResource("3_d6u76")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lure" unique_id=1627656090]
+shape = SubResource("CircleShape2D_1yooq")
