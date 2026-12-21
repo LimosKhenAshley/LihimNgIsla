@@ -79,7 +79,8 @@ func _on_died(reason):
 	var messages = {
 		"starvation": "You starved to death.",
 		"dehydration": "You died of thirst.",
-		"aswang": "The Aswang got you."
+		"aswang": "The Aswang got you.",
+		"tiyanak": "The Tiyanak tore into you."
 	}
 	journal_panel.visible = false
 	death_label.text = messages.get(reason, "You died.")
