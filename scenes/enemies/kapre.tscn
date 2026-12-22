@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://di51lhfm2q0yp"]
+
+[ext_resource type="Script" uid="uid://vxv8ipq2anoq" path="res://scripts/kapre.gd" id="1_b1yyh"]
+[ext_resource type="Texture2D" uid="uid://cbyamdgr52p5l" path="res://icon.svg" id="2_vtow3"]
+[ext_resource type="Script" uid="uid://d2x3f3h0rg0k4" path="res://scripts/offering.gd" id="3_fcxd0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gb53w"]
+size = Vector2(64, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5qq27"]
+radius = 60.0
+
+[node name="Kapre" type="StaticBody2D" unique_id=2021187934]
+script = ExtResource("1_b1yyh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=564315952]
+modulate = Color(0.003921569, 0.19607843, 0.1254902, 1)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_vtow3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629956751]
+position = Vector2(0, 30)
+shape = SubResource("RectangleShape2D_gb53w")
+
+[node name="Offering" type="Area2D" parent="." unique_id=625103814]
+script = ExtResource("3_fcxd0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Offering" unique_id=175578804]
+shape = SubResource("CircleShape2D_5qq27")
