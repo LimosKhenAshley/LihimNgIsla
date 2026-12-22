@@ -182,6 +182,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Try Again"
 
+[node name="LoadButton" type="Button" parent="HUD/GameOverScreen/Box" unique_id=187411620]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Load Last Save"
+
 [node name="MessageLabel" type="Label" parent="HUD" unique_id=1052965098]
 custom_minimum_size = Vector2(0, 40)
 anchors_preset = 12

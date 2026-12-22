@@ -1,5 +1,7 @@
 extends Node
 
+signal game_loaded
+
 const SAVE_PATH := "user://savegame.json"
 const SHELTER_SCENE := preload("res://scenes/world/shelter.tscn")
 
@@ -8,6 +10,9 @@ func _unhandled_input(event):
 		save_game()
 	elif event.is_action_pressed("load_game"):
 		load_game()
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
 
 func _say(text: String):
 	Crafting.craft_result.emit(text)
@@ -28,6 +33,10 @@ func save_game():
 	for g in tree.get_nodes_in_group("gatherable"):
 		gatherables[str(g.name)] = g.uses
 
+	var kapres := {}
+	for k in tree.get_nodes_in_group("kapre"):
+		kapres[str(k.name)] = k.appeased
+
 	var data := {
 		"player_pos": [player.global_position.x, player.global_position.y],
 		"hunger": stats.hunger,
@@ -39,7 +48,8 @@ func save_game():
 		"day": cycle.day,
 		"hour": cycle.hour,
 		"shelters": shelters,
-		"gatherables": gatherables
+		"gatherables": gatherables,
+		"kapres": kapres
 	}
 
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -51,7 +61,7 @@ func save_game():
 	_say("Game saved.")
 
 func load_game():
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not has_save():
 		_say("No saved game found.")
 		return
 	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
@@ -62,11 +72,13 @@ func load_game():
 		return
 
 	var tree := get_tree()
+	tree.paused = false   # in case we are loading from the game over screen
 	var player = tree.get_first_node_in_group("player")
 	var cycle = tree.get_first_node_in_group("day_night")
 	var stats = player.get_node("SurvivalStats")
 
 	# Player and stats
+	stats.is_dead = false
 	player.global_position = Vector2(data["player_pos"][0], data["player_pos"][1])
 	stats.hunger = data["hunger"]
 	stats.thirst = data["thirst"]
@@ -89,6 +101,13 @@ func load_game():
 		if data["gatherables"].has(key):
 			g.set_uses(int(data["gatherables"][key]))
 
+	# Kapre
+	var saved_kapres: Dictionary = data.get("kapres", {})
+	for k in tree.get_nodes_in_group("kapre"):
+		var kapre_key := str(k.name)
+		if saved_kapres.has(kapre_key):
+			k.set_appeased(bool(saved_kapres[kapre_key]))
+
 	# Shelters: remove the current ones, then place the saved ones
 	for s in tree.get_nodes_in_group("shelter"):
 		s.queue_free()
@@ -110,6 +129,7 @@ func load_game():
 		else:
 			cycle.day_started.emit()
 
+	game_loaded.emit()
 	_say("Game loaded.")
 
 	# Work out whether the player is standing inside a shelter
