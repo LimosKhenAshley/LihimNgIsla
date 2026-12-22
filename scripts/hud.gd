@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var game_over_screen: Control = $GameOverScreen
 @onready var death_label: Label = $GameOverScreen/Box/DeathLabel
 @onready var retry_button: Button = $GameOverScreen/Box/RetryButton
+@onready var load_button: Button = $GameOverScreen/Box/LoadButton
 @onready var journal_panel: Control = $JournalPanel
 @onready var entries_text: RichTextLabel = $JournalPanel/Page/VBoxContainer/EntriesText
 
@@ -18,6 +19,8 @@ func _ready():
 	stats.stats_changed.connect(_on_stats_changed.bind(stats))
 	stats.died.connect(_on_died)
 	retry_button.pressed.connect(_on_retry_pressed)
+	load_button.pressed.connect(_on_load_pressed)
+	SaveManager.game_loaded.connect(_on_game_loaded)
 	Inventory.inventory_changed.connect(_refresh_inventory)
 	Crafting.craft_result.connect(_show_message)
 	Journal.journal_changed.connect(_refresh_journal)
@@ -84,6 +87,7 @@ func _on_died(reason):
 	}
 	journal_panel.visible = false
 	death_label.text = messages.get(reason, "You died.")
+	load_button.visible = SaveManager.has_save()
 	game_over_screen.visible = true
 	get_tree().paused = true
 
@@ -92,3 +96,11 @@ func _on_retry_pressed():
 	Journal.reset()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func _on_load_pressed():
+	SaveManager.load_game()
+
+func _on_game_loaded():
+	game_over_screen.visible = false
+	journal_panel.visible = false
+	get_tree().paused = false
