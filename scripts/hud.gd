@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var clock_label: Label = $VBoxContainer/ClockLabel
+@onready var rescue_label: Label = $RescueLabel
 @onready var hunger_bar: ProgressBar = $VBoxContainer/HungerBar
 @onready var thirst_bar: ProgressBar = $VBoxContainer/ThirstBar
 @onready var health_bar: ProgressBar = $VBoxContainer/HealthBar
@@ -12,6 +13,9 @@ extends CanvasLayer
 @onready var load_button: Button = $GameOverScreen/Box/LoadButton
 @onready var journal_panel: Control = $JournalPanel
 @onready var entries_text: RichTextLabel = $JournalPanel/Page/VBoxContainer/EntriesText
+@onready var win_screen: Control = $WinScreen
+@onready var win_label: Label = $WinScreen/Box/WinLabel
+@onready var play_again_button: Button = $WinScreen/Box/PlayAgainButton
 
 func _ready():
 	var player = get_tree().get_first_node_in_group("player")
@@ -20,6 +24,7 @@ func _ready():
 	stats.died.connect(_on_died)
 	retry_button.pressed.connect(_on_retry_pressed)
 	load_button.pressed.connect(_on_load_pressed)
+	play_again_button.pressed.connect(_on_retry_pressed)
 	SaveManager.game_loaded.connect(_on_game_loaded)
 	Inventory.inventory_changed.connect(_refresh_inventory)
 	Crafting.craft_result.connect(_show_message)
@@ -30,13 +35,19 @@ func _ready():
 	cycle.night_started.connect(_on_night_started)
 	cycle.day_started.connect(_on_day_started)
 
+	var fire = get_tree().get_first_node_in_group("signal_fire")
+	if fire:
+		fire.countdown_changed.connect(_on_countdown_changed)
+		fire.rescue_arrived.connect(_on_rescue_arrived)
+
+	rescue_label.visible = false
 	_on_stats_changed(stats)
 	_refresh_inventory()
 	_refresh_journal()
 
 func _unhandled_input(event):
 	if event.is_action_pressed("open_journal"):
-		if game_over_screen.visible:
+		if game_over_screen.visible or win_screen.visible:
 			return
 		journal_panel.visible = not journal_panel.visible
 		get_tree().paused = journal_panel.visible
@@ -50,6 +61,16 @@ func _on_time_changed(day: int, hour: float):
 	var h := int(hour)
 	var m := int((hour - h) * 60.0)
 	clock_label.text = "Day %d   %02d:%02d" % [day, h, m]
+
+func _on_countdown_changed(seconds_left: float):
+	rescue_label.visible = seconds_left > 0.0
+	rescue_label.text = "Rescue arrives in %d s" % ceili(seconds_left)
+
+func _on_rescue_arrived():
+	journal_panel.visible = false
+	win_label.text = "A boat spots your signal fire.\nYou escaped Lihim ng Isla.\n\nThe Survivor's Ending"
+	win_screen.visible = true
+	get_tree().paused = true
 
 func _on_night_started():
 	_show_message("Night falls... find light and stay safe.")

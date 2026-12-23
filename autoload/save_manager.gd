@@ -37,6 +37,11 @@ func save_game():
 	for k in tree.get_nodes_in_group("kapre"):
 		kapres[str(k.name)] = k.appeased
 
+	var fire_data := {"lit": false, "time_left": 0.0}
+	var fire_node = tree.get_first_node_in_group("signal_fire")
+	if fire_node:
+		fire_data = {"lit": fire_node.lit, "time_left": fire_node.time_left}
+
 	var data := {
 		"player_pos": [player.global_position.x, player.global_position.y],
 		"hunger": stats.hunger,
@@ -49,7 +54,8 @@ func save_game():
 		"hour": cycle.hour,
 		"shelters": shelters,
 		"gatherables": gatherables,
-		"kapres": kapres
+		"kapres": kapres,
+		"signal_fire": fire_data
 	}
 
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -107,6 +113,12 @@ func load_game():
 		var kapre_key := str(k.name)
 		if saved_kapres.has(kapre_key):
 			k.set_appeased(bool(saved_kapres[kapre_key]))
+
+	# Signal fire
+	var saved_fire: Dictionary = data.get("signal_fire", {})
+	var fire_node = tree.get_first_node_in_group("signal_fire")
+	if fire_node:
+		fire_node.set_state(bool(saved_fire.get("lit", false)), float(saved_fire.get("time_left", 0.0)))
 
 	# Shelters: remove the current ones, then place the saved ones
 	for s in tree.get_nodes_in_group("shelter"):
