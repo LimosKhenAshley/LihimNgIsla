@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://qgwvi6quxfuj"]
+
+[ext_resource type="Script" uid="uid://b0t6ub3l4yn3i" path="res://scripts/signal_fire.gd" id="1_nk763"]
+[ext_resource type="Texture2D" uid="uid://cbyamdgr52p5l" path="res://icon.svg" id="2_gr0xd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ql676"]
+radius = 35.0
+
+[node name="SignalFire" type="Area2D" unique_id=534359376 groups=["signal_fire"]]
+script = ExtResource("1_nk763")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=744762355]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_gr0xd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=84540413]
+shape = SubResource("CircleShape2D_ql676")

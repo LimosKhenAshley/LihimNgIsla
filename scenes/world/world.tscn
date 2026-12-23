@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://12y0tc21t1e3" path="res://scenes/world/clue.tscn" id="5_j2gmx"]
 [ext_resource type="Script" uid="uid://cjtjcqler220l" path="res://scripts/day_night_cycle.gd" id="5_v5dby"]
 [ext_resource type="PackedScene" uid="uid://di51lhfm2q0yp" path="res://scenes/enemies/kapre.tscn" id="6_gb53w"]
+[ext_resource type="PackedScene" uid="uid://qgwvi6quxfuj" path="res://scenes/world/signal_fire.tscn" id="8_5qq27"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lvxji"]
 texture = ExtResource("1_sl2e5")
@@ -50,21 +51,21 @@ modulate = Color(0.3, 0.13348687, 0, 1)
 position = Vector2(0, -80)
 kind = 2
 amount = 1.0
-uses = 5
+uses = 15
 
 [node name="WoodPile2" parent="." unique_id=66699672 instance=ExtResource("2_6m72w")]
 modulate = Color(0.3, 0.13348687, 0, 1)
 position = Vector2(-74, -60)
 kind = 2
 amount = 1.0
-uses = 5
+uses = 15
 
 [node name="StoneDeposit" parent="." unique_id=54076348 instance=ExtResource("2_6m72w")]
 modulate = Color(0.6784314, 0.64705884, 0.5294118, 1)
 position = Vector2(60, -80)
 kind = 2
 amount = 1.0
-uses = 5
+uses = 8
 item_id = "stone"
 
 [node name="StoneDeposit2" parent="." unique_id=1906866303 instance=ExtResource("2_6m72w")]
@@ -72,7 +73,7 @@ modulate = Color(0.6784314, 0.64705884, 0.5294118, 1)
 position = Vector2(115, -57)
 kind = 2
 amount = 1.0
-uses = 5
+uses = 8
 item_id = "stone"
 
 [node name="Aswang" parent="." unique_id=2026185222 instance=ExtResource("3_t5ptc")]
@@ -98,11 +99,42 @@ entry_id = "tikbalang_hint"
 position = Vector2(-428, -106)
 entry_id = "old_charm"
 
+[node name="TobaccoPlant" parent="." unique_id=1619626931 instance=ExtResource("2_6m72w")]
+modulate = Color(1, 0.54901963, 0, 1)
+position = Vector2(129, 99)
+kind = 2
+amount = 1.0
+uses = 2
+item_id = "tobacco"
+
+[node name="RadioPart" parent="." unique_id=421169271 instance=ExtResource("2_6m72w")]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(-500, -107)
+kind = 2
+amount = 1.0
+uses = 1
+item_id = "radio_part"
+
+[node name="SignalFire" parent="." unique_id=534359376 instance=ExtResource("8_5qq27")]
+position = Vector2(76, -183)
+rescue_time = 90.0
+
 [node name="Player" parent="." unique_id=822283747 instance=ExtResource("1_dphjl")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=2144062301]
 process_mode = 3
 script = ExtResource("3_1fp7r")
+
+[node name="RescueLabel" type="Label" parent="HUD" unique_id=216286186]
+visible = false
+custom_minimum_size = Vector2(0, 30)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=187763023]
 offset_left = 8.0
@@ -187,20 +219,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Load Last Save"
 
-[node name="MessageLabel" type="Label" parent="HUD" unique_id=1052965098]
-custom_minimum_size = Vector2(0, 40)
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -40.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/outline_size = 4
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
 [node name="JournalPanel" type="Control" parent="HUD" unique_id=1470404055]
 visible = false
 layout_mode = 3
@@ -243,15 +261,57 @@ layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
 
+[node name="WinScreen" type="Control" parent="HUD" unique_id=8054461]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="HUD/WinScreen" unique_id=1679810846]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="Box" type="VBoxContainer" parent="HUD/WinScreen" unique_id=1083165243]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinLabel" type="Label" parent="HUD/WinScreen/Box" unique_id=460970934]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PlayAgainButton" type="Button" parent="HUD/WinScreen/Box" unique_id=1969436698]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play Again"
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1052965098]
+custom_minimum_size = Vector2(0, 40)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="DayNightCycle" type="CanvasModulate" parent="." unique_id=1871492524 groups=["day_night"]]
 color = Color(0.15686275, 0.1764706, 0.3137255, 1)
 script = ExtResource("5_v5dby")
 day_length_seconds = 300.0
-
-[node name="TobaccoPlant" parent="." unique_id=1619626931 instance=ExtResource("2_6m72w")]
-modulate = Color(1, 0.54901963, 0, 1)
-position = Vector2(129, 99)
-kind = 2
-amount = 1.0
-uses = 2
-item_id = "tobacco"
