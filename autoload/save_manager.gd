@@ -6,6 +6,8 @@ const SAVE_PATH := "user://savegame.json"
 const SHELTER_SCENE := preload("res://scenes/world/shelter.tscn")
 
 func _unhandled_input(event):
+	if get_tree().get_first_node_in_group("player") == null:
+		return
 	if event.is_action_pressed("save_game"):
 		save_game()
 	elif event.is_action_pressed("load_game"):
@@ -13,6 +15,12 @@ func _unhandled_input(event):
 
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
+
+func continue_game():
+	get_tree().change_scene_to_file("res://scenes/world/world.tscn")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	load_game()
 
 func _say(text: String):
 	Crafting.craft_result.emit(text)
