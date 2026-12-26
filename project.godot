@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="LihimNgIsla"
-run/main_scene="uid://erfeauuubauo"
+run/main_scene="uid://ldmurt1w6mmr"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

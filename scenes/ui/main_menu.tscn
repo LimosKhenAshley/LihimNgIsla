@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://ldmurt1w6mmr"]
+
+[ext_resource type="Script" uid="uid://b5vjmgpy1ioq" path="res://scripts/main_menu.gd" id="1_sl1te"]
+
+[node name="MainMenu" type="Control" unique_id=46775040]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sl1te")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2034258983]
+modulate = Color(0.039215688, 0.078431375, 0.09803922, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=195704059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Box" unique_id=1013547945]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "LIHIM NG ISLA"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Box" unique_id=2095706779]
+layout_mode = 2
+text = "A survival horror of Filipino folklore"
+horizontal_alignment = 1
+
+[node name="NewGameButton" type="Button" parent="Box" unique_id=144679007]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "New Game"
+
+[node name="ContinueButton" type="Button" parent="Box" unique_id=2025795216]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue"
+
+[node name="QuitButton" type="Button" parent="Box" unique_id=1928402810]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit"
