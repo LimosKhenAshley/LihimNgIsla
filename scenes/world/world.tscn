@@ -297,6 +297,59 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Play Again"
 
+[node name="PauseMenu" type="Control" parent="HUD" unique_id=15916767]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="HUD/PauseMenu" unique_id=801743578]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="Box" type="VBoxContainer" parent="HUD/PauseMenu" unique_id=1682179015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PausedLabel" type="Label" parent="HUD/PauseMenu/Box" unique_id=135390745]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseMenu/Box" unique_id=1858229135]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Resume"
+
+[node name="SaveButton" type="Button" parent="HUD/PauseMenu/Box" unique_id=1827948226]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Save Game"
+
+[node name="MainMenuButton" type="Button" parent="HUD/PauseMenu/Box" unique_id=1023400288]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="HUD/PauseMenu/Box" unique_id=990596616]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit"
+
 [node name="MessageLabel" type="Label" parent="HUD" unique_id=1052965098]
 custom_minimum_size = Vector2(0, 40)
 anchors_preset = 12
